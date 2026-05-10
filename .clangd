@@ -1,0 +1,5 @@
+---
+If:
+  PathMatch: [.*\.tpp]
+CompileFlags:
+  Add: [-x, c++-header]
