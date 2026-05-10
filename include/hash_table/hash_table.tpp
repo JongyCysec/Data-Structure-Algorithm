@@ -121,7 +121,7 @@ void HashTableChain<T>::rehash() {
  * HashTable Open Addressing Implementation
  */
 template<typename T>
-HashTableOpenAddressing<T>::HashTableOpenAddressing(): table(16), num_elts(0) {}
+HashTableOpenAddressing<T>::HashTableOpenAddressing(): table(16, Node{T{}, State::EMPTY}), num_elts(0) {}
 
 template<typename T>
 void HashTableOpenAddressing<T>::insert(const T& val) {
@@ -196,29 +196,79 @@ void HashTableOpenAddressing<T>::insert(T&& val) {
 }
 
 
+template<typename T>
+bool HashTableOpenAddressing<T>::find(const T& val) const {
+    size_t hash = std::hash<T>{}(val);
+    size_t idx = hash % table.size();
+    size_t step = (hash >> 3) | 1;
 
+    for (size_t i=0; i<table.size(); i++) {
+        State s = table[idx].state;
 
+        if (s == State::EMPTY) return false;
+        else if (s == State::OCCUPIED && table[idx].key == val) return true; 
 
+        idx = (idx + step) % table.size();
+    }
 
+    return false;
+}
 
+template<typename T>
+void HashTableOpenAddressing<T>::erase(const T& val) {
+    size_t hash = std::hash<T>{}(val);
+    size_t idx = hash % table.size();
+    size_t step = (hash >> 3) | 1;
+    
+    for (size_t i=0; i<table.size(); i++) {
+        State s = table[idx].state;
 
+        if (s == State::EMPTY) return;
+        else if (s == State::OCCUPIED && table[idx].key == val) {
+            table[idx].state = State::DELETED;
+            num_elts--;
+            return;
+        }
 
+        idx = (idx+step) % table.size();
+    }
+}
 
+template<typename T>
+size_t HashTableOpenAddressing<T>::size() const {
+    return num_elts;
+}
 
+template<typename T>
+void HashTableOpenAddressing<T>::rehash() {
+    double load_factor = (double) num_elts / table.size();
 
+    if (load_factor < 0.5) return;
 
+    std::vector<Node> new_table(table.size() * 2, Node{T{}, State::EMPTY});
 
+    // There is no "DELETED" State Node in new_table
+    for (Node& n : table) {
+        if (n.state == State::OCCUPIED) {
+            size_t hash = std::hash<T>{}(n.key);
+            size_t idx = hash % new_table.size();
+            size_t step = (hash >> 3) | 1;
 
+            for (size_t i=0; i<new_table.size(); i++) {
+                State s = new_table[idx].state;
 
+                if (s == State::EMPTY) {
+                    new_table[idx] = Node {std::move(n.key), State::OCCUPIED};
+                    break;
+                }
 
+                idx = (idx + step) % new_table.size();
+            }
+        }
+    }
 
-
-
-
-
-
-
-
+    table = std::move(new_table);
+}
 
 
 
