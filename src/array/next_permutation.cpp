@@ -1,7 +1,7 @@
 #include <vector>
 #include <algorithm>
 #include <iostream>
-#include "../../include/random.hpp"
+#include "utils/random.hpp"
 
 using namespace std;
 

@@ -1,7 +1,7 @@
 #include <list>
 #include <iostream>
 #include <iterator>
-#include "../../include/random.hpp"
+#include "utils/random.hpp"
 
 using namespace std;
 

@@ -1,15 +1,9 @@
 #include <iostream>
-#include "../../include/random.hpp"
+#include "utils/random.hpp"
+#include "list/list.hpp"
 
 using namespace std;
 
-struct Node {
-    int val;
-    Node* next;
-
-    Node(){}
-    Node(int _val):val{_val}, next{nullptr} {}
-};
 
 Node* merge(Node* l1, Node* l2) {
     Node dummy(0);
@@ -33,25 +27,6 @@ Node* merge(Node* l1, Node* l2) {
     return dummy.next;
 }
 
-void printList(Node* l) {
-    while (l != nullptr) {
-        cout << l->val << " ";
-        l = l->next;
-    }
-    cout << endl;
-}
-
-Node* buildList(const vector<int>& v) {
-    Node* head = new Node(v[0]);
-    Node* tail = head;
-
-    for (int i=1; i<v.size(); i++) {
-        tail->next = new Node(v[i]);
-        tail = tail->next;
-    }
-
-    return head;
-}
 
 int main() {
     vector<int> data1 = {10, 13, 15, 20, 120};

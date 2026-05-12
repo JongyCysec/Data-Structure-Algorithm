@@ -1,4 +1,4 @@
-#include "bst.hpp"
+#include "bst/bst.hpp"
 #include <iostream>
 #include <cassert>
 

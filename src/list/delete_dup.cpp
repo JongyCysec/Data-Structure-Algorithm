@@ -1,4 +1,4 @@
-#include "../../include/list.hpp"
+#include "list/list.hpp"
 #include <vector>
 
 using namespace std;

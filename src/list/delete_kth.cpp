@@ -1,14 +1,8 @@
 #include <vector>
 #include <iostream>
+#include "list/list.hpp"
 
 using namespace std;
-
-struct Node {
-    int val;
-    Node* next;
-    Node(){}
-    Node(int _val):val{_val},next{nullptr}{}
-};
 
 Node* deleteKthNode(Node* l, int k) {
     // Considering sentinel node
@@ -28,32 +22,6 @@ Node* deleteKthNode(Node* l, int k) {
     delete p2;
 
     return l;
-}
-
-Node* buildList(const vector<int>& v){
-    if (v.empty()) return nullptr;
-
-    // Sentinel
-    Node* head = new Node(0);
-    Node* tail = head;
-
-    for (int i=0; i<v.size(); i++) {
-        tail->next = new Node(v[i]);
-        tail = tail->next;
-    }
-
-    return head;
-}
-
-void printList(Node* l) {
-    // skip sentinel
-    l = l->next;
-
-    while (l != nullptr) {
-        cout << l->val << " ";
-        l = l->next;
-    }
-    cout << endl;
 }
 
 int main() {

@@ -1,4 +1,4 @@
-#include "heap.hpp"
+#include "heap/heap.hpp"
 #include <iostream>
 
 int main() {
